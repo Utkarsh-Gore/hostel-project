@@ -1,0 +1,83 @@
+<% layout("/listings/boilerplate") %>
+
+<div class="container text-center mt-5">
+  <h2>Pay Hostel Fee</h2>
+
+  <button id="payBtn" type="button" class="btn btn-success mt-3">
+    Pay Now
+  </button>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.getElementById("payBtn").onclick = async function () {
+
+  // 🔹 create order
+  const res = await fetch("/listings/<%= result._id %>/create-order", {
+    method: "POST"
+  });
+
+  const data = await res.json();
+
+  const options = {
+    key: data.key,
+    amount: data.order.amount,
+    currency: "INR",
+    name: "Hostel Fee",
+    description: "Student Payment",
+    order_id: data.order.id,
+
+    // ✅ success handler
+    handler: async function (response) {
+      await fetch("/listings/<%= result._id %>/verify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(response)
+      });
+
+      window.location.href = "/listings/<%= result._id %>";
+    },
+
+    // ✅ prefill
+    prefill: {
+      name: "<%= result.name %>",
+      email: "<%= result.email %>",
+      contact: "<%= result.phone %>"
+    },
+
+    theme: {
+      color: "#dc3545"
+    },
+//     method: {
+//     upi: true,
+//     card: true
+//   },
+
+    // 🔥 SHOW BOTH UPI + CARD
+        // config: {
+        //   display: {
+        //     blocks: {
+        //       upi: {
+        //         name: "Pay using UPI",
+        //         instruments: [{ method: "upi" }]
+        //       },
+        //       card: {
+        //         name: "Pay using Card",
+        //         instruments: [{ method: "card" }]
+        //       }
+        //     },
+        //     sequence: ["upi", "card"],
+        //     preferences: {
+        //       show_default_blocks: false
+        //     }
+        //   }
+        // }
+  };
+
+  const rzp = new Razorpay(options);
+  rzp.open();
+};
+</script>

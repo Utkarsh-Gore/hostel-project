@@ -1,0 +1,169 @@
+<% layout("/listings/boilerplate") %>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea, #c8394c);
+    color: #333;
+}
+
+/* Section */
+.pricing-section {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.pricing-section h1 {
+    font-size: 40px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #e0e0ff;
+    margin-bottom: 60px;
+    font-size: 16px;
+}
+
+/* Cards Container */
+.pricing-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* Pricing Card */
+.pricing-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    padding: 35px;
+    width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    transition: 0.4s ease;
+    color: white;
+    position: relative;
+}
+
+.pricing-card:hover {
+    transform: translateY(-15px) scale(1.03);
+}
+
+/* Plan Title */
+.pricing-card h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Price */
+.pricing-card h3 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+/* Features List */
+.pricing-card ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+.pricing-card ul li {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+/* Button */
+.pricing-card button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #c8394c;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.pricing-card button:hover {
+    background: #f1f1f1;
+    transform: scale(1.05);
+}
+
+/* Popular Plan Highlight */
+.popular {
+    border: 2px solid #fff;
+}
+
+/* Badge */
+.badge {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: #ff9800;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+</style>
+<body>
+
+<section class="pricing-section">
+    <h1>Hostel Admin Plans</h1>
+    <p class="subtitle">Choose the best plan for managing your hostel efficiently</p>
+
+    <div class="pricing-container">
+
+        <!-- Basic Plan -->
+        <div class="pricing-card">
+            <h2>Basic</h2>
+            <h3>₹999 / month</h3>
+            <ul>
+                <li>✔ Student Management</li>
+                <li>✔ Room Allocation</li>
+                <li>✔ Basic Reports</li>
+                <li>❌ Online Payments</li>
+            </ul>
+            <button>Choose Plan</button>
+        </div>
+
+        <!-- Pro Plan -->
+        <div class="pricing-card popular">
+            <div class="badge">Most Popular</div>
+            <h2>Pro</h2>
+            <h3>₹1999 / month</h3>
+            <ul>
+                <li>✔ Student Management</li>
+                <li>✔ Room Allocation</li>
+                <li>✔ Advanced Reports</li>
+                <li>✔ Online Payments</li>
+                <li>✔ Complaint System</li>
+            </ul>
+            <button>Choose Plan</button>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="pricing-card">
+            <h2>Premium</h2>
+            <h3>₹3499 / month</h3>
+            <ul>
+                <li>✔ All Pro Features</li>
+                <li>✔ Multi-Hostel Support</li>
+                <li>✔ Staff Management</li>
+                <li>✔ Analytics Dashboard</li>
+                <li>✔ Priority Support</li>
+            </ul>
+            <button>Choose Plan</button>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
